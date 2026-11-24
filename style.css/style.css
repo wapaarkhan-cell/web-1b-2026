@@ -8,7 +8,7 @@
 body {
     font-family: 'segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
-    color:var(--secondary-color);
+    color: var(--secondary-color);
     background-color: var(--bg-light);
 
 }
@@ -34,7 +34,7 @@ header h1 {
 }
 
 header p {
-    font-size:  0.95rem;
+    font-size: 0.95rem;
     opacity: 0.9;
     margin-bottom: 15px;
 }
@@ -54,9 +54,9 @@ nav a {
     transition: var(--transiton-fast);
 }
 
-nav a:hover, 
+nav a:hover,
 nav a.active {
-    background-color:  rgba(255, 255, 255, 0.25);
+    background-color: rgba(255, 255, 255, 0.25);
     font-size: bold;
 }
 
@@ -69,24 +69,25 @@ nav a.active {
     --white: #FFFFFF;
     --text-muted: rgba(255, 255, 255, 0.7);
     --border-color: rgba(255, 255, 255, 0.2);
-    --shadow-soft: rgba(0, 0, 0, 0.2)
-    --shadow-hover: rgba(0, 0, 0, 0.2)
+    --shadow-soft: rgba(0, 0, 0, 0.2) --shadow-hover: rgba(0, 0, 0, 0.2)
 }
 
 main {
     padding: 40px 0;
 }
+
 .section {
     margin-bottom: 50px;
 }
-.section-tittle {
+
+.section-title {
     text-align: center;
     font-size: 1.8rem;
     color: var(--secondary-color);
     margin-bottom: 5px;
 }
 
-.section-subtittle{
+.section-subtitle {
     text-align: center;
     color: var(--text-muted);
     font-size: 0.95rem;
@@ -109,7 +110,7 @@ main {
     flex: 1 1 calc(300px);
     max-width: 340px;
     display: flex;
-    flex-direction: column ;
+    flex-direction: column;
     transition: var(--transiton-fast);
     border: 1px solid var(--border-color);
 }
@@ -151,6 +152,7 @@ main {
     overflow: hidden;
     background-color: #000;
 }
+
 .video-container iframe {
     position: absolute;
     top: 0;
@@ -166,7 +168,8 @@ main {
     position: relative;
     margin-bottom: 20px;
 }
-.pricing-card .featured{
+
+.pricing-card .featured {
     border: 2px solid var(--primary-color);
     transform: scale(1.03);
 }
@@ -204,20 +207,22 @@ main {
     margin-bottom: 20px;
     text-align: left;
     padding: 0 5px;
-} 
-.card-featured li{
+}
+
+.card-featured li {
     padding: 7px 0;
     border-bottom: 1px dashed var(--border-color);
     color: var(--text-color);
 }
-.card-featured li::before{
+
+.card-featured li::before {
     content: "✓";
     color: var(--primary-color);
     font-weight: bold;
 }
- 
+
 /* buttons */
-.btn-primary{
+.btn-primary {
     display: inline-block;
     background-color: var(--primary-color);
     color: var(--white);
@@ -244,6 +249,7 @@ footer {
     margin-top: 40px;
     font-size: 0.85rem;
 }
+
 /* wadah dua kolom */
 .contact-wrapper {
     display: flex;
@@ -251,6 +257,7 @@ footer {
     gap: 30px;
     align-items: flex-start;
 }
+
 /* kolom kiri: kartu formulir pemesanan */
 .contact-form-card {
     flex: 2 1 500px;
@@ -258,8 +265,9 @@ footer {
     padding: 30px;
     border-radius: 10px;
     box-shadow: var(--shadow-soft);
-    border: 1px  solid var(--border-color);
+    border: 1px solid var(--border-color);
 }
+
 /* penataan fieldset & legend */
 .form-fieldset {
     border: 1px solid var(--border-color);
@@ -268,12 +276,14 @@ footer {
     margin-bottom: 25px;
     background-color: #fafafa;
 }
+
 .form-fieldset legend {
     font-weight: bold;
     color: var(--primary-color);
     padding: 0 10px;
     font-size: 1.05rem;
 }
+
 /* efek highlight saat input diklik/fokus */
 .form-group input:focus,
 .form-group select:focus,
@@ -288,6 +298,7 @@ footer {
 .checkbox-group {
     margin-top: 8px;
 }
+
 .inline-label {
     display: inline-block;
     margin-right: 20px;
@@ -295,6 +306,7 @@ footer {
     font-size: 0.95rem;
     color: var(--secondary-color);
 }
+
 .checkbox-item {
     display: block;
     margin-bottom: 8px;
@@ -310,7 +322,7 @@ footer {
     line-height: 1.5;
 }
 
-.info-item  {
+.info-item {
     margin-bottom: 18px;
 }
 
@@ -358,7 +370,7 @@ footer {
 .form-group input[type="text"],
 .form-group input[type="email"],
 .form-group input[type="tel"],
-.form-group input[type="data"],
+.form-group input[type="date"],
 .form-group select,
 .form-group textarea {
     width: 100%;
@@ -386,7 +398,7 @@ footer {
 }
 
 .btn-secondary {
-    background-color: #e0e0e0;
+    background-color: #d513c5;
     color: #333333;
     padding: 10px 20px;
     border-radius: 6px;
@@ -401,7 +413,7 @@ footer {
 }
 
 /* kolom kanan kartu informasi studio & peta */
-.contact-info-card  {
+.contact-info-card {
     flex: 1 1 320px;
     background-color: var(--primary-color);
     color: var(--white);
@@ -416,4 +428,3 @@ footer {
     border-bottom: 2px solid rgba(255, 255, 255, 0.3);
     padding-bottom: 8px;
 }
-
