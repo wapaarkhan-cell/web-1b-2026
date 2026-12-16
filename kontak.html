@@ -17,7 +17,7 @@
             <p>solsusi transformasi bisnis digital anda di banjarmasin</p>
             <nav>
                 <a href="biodata.html">Tentang folder</a> |
-                <a href="pagpagkito.html">katalog jasa & paket harga</a> |
+                <a href="index.html">katalog jasa & paket harga</a> |
                 <a href="kontak.html" class="active">kontak & pemesanan</a>
             </nav>
         </div>
@@ -30,12 +30,12 @@
                 ahli kami.</p>
 
             <div class="contact-wrapper">
-                <div class="contact-from-card">
+                <div class="contact-form-card">
                     <form action="#" method="POST">
                         <!-- Grup 1: Data Diri Pelanggan -->
                         <fieldset class="form-fieldset">
+                            <legend>1. Informasi Identitas Pemesan</legend>
                             <div class="form-group">
-                                <legend>1. Informasi Identitas Pemesan</legend>
                                 <label for="nama_lengkap">Nama Lengkap / Instansi: <span
                                         class="required">*</span></label>
                                 <input type="text" id="nama_lengkap" name="nama_lengkap" placeholder="Contoh: Suki Liar"
@@ -80,6 +80,28 @@
                                     <option value="Custom">Konsultasi Custom Project</option>
                                 </select>
                             </div>
+                            <!-- fitur baru: dynamic input dengan tombol tambah -->
+                            <div class="form-group">
+                                <label>Link website acuan / refrensi desain anda:</label>
+                                <p style="font-size: 0.85rem; color: #666; margin-bottom: 8px;">
+                                    punya contoh website yang anda sukai? klik tombol tambah jika
+                                    memiliki lebih dari 1
+                                    tautan acuan.
+                                </p>
+
+                                <!-- wadah penampung elemen inputan yang ditambah 35 -->
+                                <div id="wadah-referensi">
+                                    <div class="dynamic-input-row" id="refrensi-row-1">
+                                        <input type="url" name="refrensi_link[]"
+                                            placeholder="[link bermasalah akan dihapus]" class="input-dynamic">
+                                    </div>
+                                </div>
+
+                                <!-- tombol pemicu javascript tambah inputlink -->
+                                <button type="button" class="btn-tambah" onclick="tambahInputLink()">+ tambah link acuan
+                                    lain
+                                </button>
+                            </div>
                             <div class="form-group">
                                 <label>Layanan Tambahan (Add-Ons):</label>
                                 <div class="checkbox-group">
@@ -97,42 +119,42 @@
                                         400.000)
                                     </label>
                                 </div>
-                            </div>
 
-                            <div class="form-group">
-                                <label for="target_selesai">Estimasi Target Selesai:</label>
-                                <input type="date" id="target_selesai" name="target_selesai">
-                            </div>
-                            <div class="form-group">
-                                <label for="detail_pesan">Deskripsi / Catatan Khusus Proyek:</label>
-                                <textarea id="detail_pesan" name="detail_pesan" rows="6" cols="50"
-                                    placeholder="Tuliskan gambaran singkat mengenai proyek yang Anda inginkan..."></textarea>
-                            </div>
+
+                                <div class="form-group">
+                                    <label for="target_selesai">Estimasi Target Selesai:</label>
+                                    <input type="date" id="target_selesai" name="target_selesai">
+                                </div>
+                                <div class="form-group">
+                                    <label for="detail_pesan">Deskripsi / Catatan Khusus Proyek:</label>
+                                    <textarea id="detail_pesan" name="detail_pesan" rows="6" cols="50"
+                                        placeholder="Tuliskan gambaran singkat mengenai proyek yang Anda inginkan..."></textarea>
+                                </div>
 
 
                         </fieldset>
                         <br>
                         <!-- Tombol Aksi -->
-                         <div class="form-action">
-                             <button type="submit" class="btn-primary">Kirim Pemesanan Sekarang</button>
-                             <button type="reset" class="btn-secondary">Bersihkan Formulir</button>
-                         </div>
+                        <div class="form-action">
+                            <button type="submit" class="btn-primary">Kirim Pemesanan Sekarang</button>
+                            <button type="reset" class="btn-secondary">Bersihkan Formulir</button>
+                        </div>
                     </form>
                 </div>
                 <!-- Bagian Informasi Alamat & Peta Studio -->
-                 <aside class="contact-info-card">
-                     <h3>Kantor & Studio Operasional</h3> 
-                     <p class="info-intro">kunjungi studio kami atau hubungi tim customer suppoert resmi:</p>
+                <aside class="contact-info-card">
+                    <h3>Kantor & Studio Operasional</h3>
+                    <p class="info-intro">kunjungi studio kami atau hubungi tim customer suppoert resmi:</p>
 
-                     <div class="info-item">
+                    <div class="info-item">
                         <strong>🛖Alamat studio</strong>
                         <p>Poliban DigiCraft Studio Banjarmasin
                             Gedung Laboratorium Bisnis Digital, Kampus Politeknik Negeri Banjarmasin
                             Jl. Brigjen H. Hasan Basry, Kayu Tangi, Banjarmasin, Kalimantan Selatan
                         </p>
-                     </div>
+                    </div>
 
-                     <div class="info-item">
+                    <div class="info-item">
                         <strong>✉️ Email resmi:</strong>
                         <i>info@digicraftstudio.ac.id</i>
                     </div>
@@ -151,15 +173,16 @@
                             </iframe>
                         </div>
                     </div>
-                 </aside>
+                </aside>
             </div>
         </section>
-        <footer>
-            <div class="container">
-                <p>&copy; 2026 Poliban DigiCraft Studio - Hak Cipta Dilindungi Undang-Undang.</p>
-            </div>
-        </footer>
     </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Poliban DigiCraft Studio - Hak Cipta Dilindungi Undang-Undang.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
 </body>
 
 </html>
