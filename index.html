@@ -1,41 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>katalog produk & portopolio - Shofi hasbi mubarak</title>
+    <title>Katalog Produk & Portofolio - Shofi Hasbi Mubarak</title>
     <link rel="stylesheet" href="style.css/style.css">
 </head>
 
 <body>
-    <!-- bagian kepala halaman  (header & navigasi)-->
+    <!-- bagian kepala halaman (header & navigasi) -->
     <header>
         <div class="container">
             <h1>poliban digicraft studio</h1>
-            <p>solsusi transformasi bisnis digital anda di banjarmasin</p>
+            <p>solusi transformasi bisnis digital anda di banjarmasin</p>
             <nav>
-                <a href="inde.html">Beranda</a>
-                <a href="biodata.html">Tentang folder</a> |
+                <a href="biodata.html">Biodata kami</a> |
                 <a href="index.html" class="active">katalog jasa & paket harga</a> |
                 <a href="kontak.html">kontak & pemesanan</a>
             </nav>
+
+            <!-- Tombol Mode Gelap / Terang -->
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ganti tema warna">
+                🌙 Mode Gelap
+            </button>
         </div>
     </header>
-    <hr>
+
     <main class="container">
         <!-- seksi portofolio utama -->
         <section class="section">
-            <h2 class="section-title">portofolio & karya unggulan kami</h2>
-            <p class="section-subtitle">Berapa Proyek digital yang telah kami selesaikan untuk klien umkm lokal</p>
+            <h2 class="section-title">Portofolio & Karya Unggulan Kami</h2>
+            <p class="section-subtitle">Beberapa proyek digital yang telah kami selesaikan untuk klien UMKM lokal</p>
 
             <div class="card-grid">
-                <!-- `kartu portofolio 1 -->
+                <!-- kartu portofolio 1 -->
                 <article class="card">
-                    <img src="image.png" alt="mockup desain landing pagd agensi" class="card-img">
-                    <div>
-                        <h3 class="card-tittle">Landing page umkm lokal</h3>
-                        <p class="card-text">saksikan video pengalaman studio dan alur kerja profesional tim kreatif</p>
+                    <img src="image.png" alt="mockup desain landing page agensi" class="card-img">
+                    <div class="card-body">
+                        <span class="badge">Desain Web</span>
+                        <h3 class="card-title">Landing Page UMKM Lokal</h3>
+                        <p class="card-text">Desain responsif yang modern dan mudah diakses untuk membantu meningkatkan promosi bisnis lokal.</p>
                     </div>
                 </article>
 
@@ -43,80 +48,90 @@
                 <article class="card">
                     <div class="video-container">
                         <iframe src="https://www.youtube.com/embed/UExds0bbfcw?si=t_ux7vf4w2ViiRPl"
-                            title="youtube video player" allowfullscreen></iframe>
+                            title="YouTube video player" allowfullscreen></iframe>
                     </div>
                     <div class="card-body">
-                        <h3 class="card-tittle">Video profil bisnis</h3>
-                        <p class="card-text">saksikan video pengenalan profil studio dan alur kerja profesional tim
-                            kreatif kami</p>
+                        <span class="badge">Video Profil</span>
+                        <h3 class="card-title">Video Profil Bisnis</h3>
+                        <p class="card-text">Saksikan video pengenalan profil studio dan alur kerja profesional tim kreatif kami.</p>
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- seksi katalog paket layanan -->
         <hr>
-        <section>
-            <h2>paket layanan & harga jasa kreatif</h2>
-            <P>pilih paket layanan terbaiksesuai kebutuhan bisnis digital anda:</P>
 
-            <div class="card-grid">
+        <!-- seksi katalog paket layanan -->
+        <section class="section">
+            <h2 class="section-title">Paket Layanan & Harga Jasa Kreatif</h2>
+            <p class="section-subtitle">Pilih paket layanan terbaik sesuai kebutuhan bisnis digital Anda:</p>
+
+            <!-- Filter Kategori Paket -->
+            <div class="filter-bar">
+                <button type="button" class="filter-btn active" onclick="filterPaket('semua', this)">Semua</button>
+                <button type="button" class="filter-btn" onclick="filterPaket('web', this)">Web Development</button>
+                <button type="button" class="filter-btn" onclick="filterPaket('sosmed', this)">Content Creator</button>
+            </div>
+
+            <div class="card-grid" id="daftar-paket">
                 <!-- paket 1 -->
-                <article class="card pricing-card">
+                <article class="card pricing-card" data-kategori="web">
                     <div class="card-body">
-                        <span class="badge">Web development</span>
-                        <h3 class="card-tittle">landing page silver</h3>
-                        <p class="card-price">1.500.000</p>
+                        <span class="badge">Web Development</span>
+                        <h3 class="card-title">Landing Page Silver</h3>
+                        <p class="card-price">Rp 1.500.000</p>
                         <ul class="card-featured">
                             <li>1 halaman web responsif</li>
-                            <li>formulir kontak pemesananan</li>
-                            <li>intergrasi chat whatsapp</li>
+                            <li>Formulir kontak pemesanan</li>
+                            <li>Integrasi chat WhatsApp</li>
                         </ul>
-                        <a href="kontak.html" class=" btn btn-primary">Pesan paket</a>
+                        <a href="kontak.html" class="btn-primary">Pesan Paket</a>
                     </div>
                 </article>
 
                 <!-- paket 2 -->
-                <article class="card pricing-card featured">
+                <article class="card pricing-card featured" data-kategori="web">
                     <div class="card-body">
-                        <span class="badge badge-featured">paling populer</span>
-                        <h3 class="card-tittle">website bisnis gold</h3>
-                        <p class="card-price">3.500.000</p>
+                        <span class="badge badge-featured">Paling Populer</span>
+                        <h3 class="card-title">Website Bisnis Gold</h3>
+                        <p class="card-price">Rp 3.500.000</p>
                         <ul class="card-featured">
                             <li>5 halaman web lengkap</li>
-                            <li>optimisasi seo dasar</li>
-                            <li>galeri produk dinamis</li>
+                            <li>Optimisasi SEO dasar</li>
+                            <li>Galeri produk dinamis</li>
                         </ul>
-                        <a href="kontak.html" class=" btn btn-primary">pesan paket</a>
+                        <a href="kontak.html" class="btn-primary">Pesan Paket</a>
                     </div>
                 </article>
 
                 <!-- paket 3 -->
-                <article class="card pricing-card">
+                <article class="card pricing-card" data-kategori="sosmed">
                     <div class="card-body">
-                        <span class="badge">content creator</span>
-                        <h3 class="card-tittle">sosmed premium</h3>
-                        <p class="card-price">2.500.000</p>
+                        <span class="badge">Content Creator</span>
+                        <h3 class="card-title">Sosmed Premium</h3>
+                        <p class="card-price">Rp 2.500.000</p>
                         <ul class="card-featured">
                             <li>30 content feed</li>
-                            <li>riset hastag & copywriting</li>
-                            <li>admin kepala media sosial</li>
+                            <li>Riset hashtag & copywriting</li>
+                            <li>Admin kelola media sosial</li>
                         </ul>
-                        <a href="kontak.html" class=" btn btn-primary">pesan paket</a>
+                        <a href="kontak.html" class="btn-primary">Pesan Paket</a>
                     </div>
                 </article>
             </div>
         </section>
-        <section class="section"
-            style="background:#fff; padding:25px; border-radius:10px; border:1px solid #e0e0e0; max-width:600px; margin:30px auto;">
-            <h3 style="text-align:center; margin-bottom:15px;">Simulasi Estimasi Biaya Layanan</h3>
+
+        <!-- Seksi Kalkulator Simulasi Estimasi -->
+        <section class="section estimator-card">
+            <h3 class="section-title" style="font-size: 1.4rem; margin-bottom: 18px;">Simulasi Estimasi Biaya Layanan</h3>
 
             <div class="form-group">
                 <label for="pilihan-paket">Pilihan Paket Dasar:</label>
                 <select id="pilihan-paket">
-                    <option value="">-- Pilih Paket Dasar --</option>
+                    <option value="0">-- Pilih Paket Dasar --</option>
                     <option value="1500000">Landing Page Silver (Rp 1.500.000)</option>
-                    <option value="3000000">Website Bisnis Gold (Rp 3.000.000)</option>
+                    <option value="3500000">Website Bisnis Gold (Rp 3.500.000)</option>
+                    <option value="2500000">Sosmed Premium (Rp 2.500.000)</option>
                     <option value="5000000">Paket Platinum Full (Rp 5.000.000)</option>
                 </select>
             </div>
@@ -130,19 +145,77 @@
                 </select>
             </div>
 
-            <button type="button" class="btn-primary" style="width:100%; cursor:pointer;"
-                onclick="hitungEstimasi()">Hitung Total Estimasi</button>
+            <button type="button" class="btn-primary" style="width:100%;" onclick="hitungEstimasi()">
+                Hitung Total Estimasi
+            </button>
 
-            <p style="margin-top:15px; text-align:center; font-size:1.1rem;">
+            <p class="estimator-result">
                 Perkiraan Total: <strong id="hasil-estimasi">Rp 0</strong>
             </p>
         </section>
     </main>
+
+    <!-- Tombol Kembali ke Atas -->
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Kembali ke atas">↑</button>
+
     <footer>
-        <hr>
-        <p>&copy; 2026 pagpag kito mukbang enak murah 5 rebu aja</p>
+        <p>&copy; 2026 Poliban Digicraft Studio</p>
     </footer>
-    <script src="script.js"></script>
+
+    <!-- Script Fitur Interaktif -->
+    <script>
+        // 1. Mode Gelap / Terang (tersimpan di localStorage)
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        if (localStorage.getItem('tema') === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️ Mode Terang';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            themeToggle.textContent = isDark ? '☀️ Mode Terang' : '🌙 Mode Gelap';
+            localStorage.setItem('tema', isDark ? 'dark' : 'light');
+        });
+
+        // 2. Filter Kategori Paket
+        function filterPaket(kategori, tombol) {
+            const cards = document.querySelectorAll('#daftar-paket .pricing-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            tombol.classList.add('active');
+
+            cards.forEach(card => {
+                if (kategori === 'semua' || card.dataset.kategori === kategori) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. Simulasi Estimasi Biaya
+        function hitungEstimasi() {
+            const paket = parseInt(document.getElementById('pilihan-paket').value) || 0;
+            const tambahan = parseInt(document.getElementById('layanan-tambahan').value) || 0;
+            const total = paket + tambahan;
+            document.getElementById('hasil-estimasi').textContent =
+                'Rp ' + total.toLocaleString('id-ID');
+        }
+
+        // 4. Tombol Kembali ke Atas
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            backToTopBtn.classList.toggle('show', window.scrollY > 250);
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
 </body>
 
 </html>

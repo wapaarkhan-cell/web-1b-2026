@@ -1,16 +1,32 @@
+/* =========================================
+   VARIABEL TEMA & RESET DASAR
+========================================= */
+:root {
+    --primary-color: #008080;
+    --primary-dark: #005A5A;
+    --secondary-color: #1A252C;
+    --accent-color: #006666;
+    --bg-light: #f4f7f6;
+    --white: #FFFFFF;
+    --text-color: #2c3e50;
+    --text-muted: #5c6b73;
+    --border-color: #dce4e3;
+    --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.14);
+    --transition-fast: all 0.25s ease;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-
 }
 
 body {
-    font-family: 'segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
-    color: var(--secondary-color);
+    color: var(--text-color);
     background-color: var(--bg-light);
-
 }
 
 .container {
@@ -20,71 +36,76 @@ body {
     padding: 0 15px;
 }
 
+hr {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 30px 0;
+}
+
+/* =========================================
+   HEADER & NAVIGASI
+========================================= */
 header {
     background-color: var(--primary-color);
-    color: var(--bg-light);
-    padding: 25px 0;
+    color: var(--white);
+    padding: 28px 0 22px;
     text-align: center;
-    box-shadow: 0 2pc 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
 }
 
 header h1 {
     font-size: 2rem;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
+    text-transform: capitalize;
+    letter-spacing: 0.5px;
 }
 
 header p {
     font-size: 0.95rem;
-    opacity: 0.9;
-    margin-bottom: 15px;
+    opacity: 0.92;
+    margin-bottom: 16px;
 }
 
 nav {
-    margin-top: 10px;
-    font-size: 0.95;
-
+    margin-top: 12px;
+    font-size: 0.95rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
 }
 
 nav a {
-    color: var(--bg-light);
+    color: var(--white);
     text-decoration: none;
-    padding: 6px 14px;
-    margin: 0 2px;
-    border-radius: 4px;
-    transition: var(--transiton-fast);
+    padding: 7px 16px;
+    border-radius: 6px;
+    transition: var(--transition-fast);
 }
 
 nav a:hover,
 nav a.active {
     background-color: rgba(255, 255, 255, 0.25);
-    font-size: bold;
+    font-weight: bold;
 }
 
-*:root {
-    --primary-color: #008080;
-    --primary-dark: #005A5A;
-    --secondary-color: #1A252C;
-    --accent-color: #1b1b1a;
-    --bg-light: #f4f7f6;
-    --white: #FFFFFF;
-    --text-muted: rgba(255, 255, 255, 0.7);
-    --border-color: rgba(255, 255, 255, 0.2);
-    --shadow-soft: rgba(0, 0, 0, 0.2) --shadow-hover: rgba(0, 0, 0, 0.2)
-}
-
+/* =========================================
+   MAIN & SECTION
+========================================= */
 main {
     padding: 40px 0;
 }
 
 .section {
-    margin-bottom: 50px;
+    margin-bottom: 45px;
 }
 
 .section-title {
     text-align: center;
     font-size: 1.8rem;
     color: var(--secondary-color);
-    margin-bottom: 5px;
+    margin-bottom: 8px;
 }
 
 .section-subtitle {
@@ -94,6 +115,9 @@ main {
     margin-bottom: 30px;
 }
 
+/* =========================================
+   CARD GRID & KOMPONEN CARD
+========================================= */
 .card-grid {
     display: flex;
     flex-wrap: wrap;
@@ -101,23 +125,22 @@ main {
     justify-content: center;
 }
 
-/* card component */
 .card {
     background-color: var(--white);
-    border-radius: 10px;
+    border-radius: 12px;
     box-shadow: var(--shadow-soft);
     overflow: hidden;
-    flex: 1 1 calc(300px);
+    flex: 1 1 300px;
     max-width: 340px;
     display: flex;
     flex-direction: column;
-    transition: var(--transiton-fast);
+    transition: var(--transition-fast);
     border: 1px solid var(--border-color);
 }
 
 .card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 4px 20px var(--shadow-hover);
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
 }
 
 .card img {
@@ -133,15 +156,16 @@ main {
     flex-grow: 1;
 }
 
-.card-tittle {
-    font-size: 0.9rem;
+.card-tittle,
+.card-title {
+    font-size: 1.15rem;
     color: var(--secondary-color);
     margin-bottom: 10px;
 }
 
 .card-text {
-    font-size: 0.9rem;
-    color: var(black);
+    font-size: 0.92rem;
+    color: var(--text-muted);
     margin-bottom: 15px;
 }
 
@@ -162,36 +186,41 @@ main {
     border: 0;
 }
 
-/* pricing badge */
+/* =========================================
+   PRICING & BADGE
+========================================= */
 .pricing-card {
     text-align: center;
     position: relative;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
+.pricing-card.featured,
 .pricing-card .featured {
     border: 2px solid var(--primary-color);
     transform: scale(1.03);
 }
 
+.pricing-card.featured:hover,
 .pricing-card .featured:hover {
-    transform: scale(1.03) translateY(-8px);
+    transform: scale(1.03) translateY(-6px);
 }
 
 .badge {
     display: inline-block;
-    padding: 4px 12px;
-    font-size: 0.75rem;
+    padding: 5px 14px;
+    font-size: 0.78rem;
     font-weight: bold;
     text-transform: uppercase;
+    letter-spacing: 0.4px;
     background-color: #e0f2f1;
-    color: var(--primary-color);
+    color: var(--primary-dark);
     border-radius: 20px;
     margin-bottom: 12px;
 }
 
 .badge-featured {
-    background-color: var(--accent-color);
+    background-color: var(--primary-color);
     color: var(--white);
 }
 
@@ -210,47 +239,65 @@ main {
 }
 
 .card-featured li {
-    padding: 7px 0;
+    padding: 8px 0;
     border-bottom: 1px dashed var(--border-color);
     color: var(--text-color);
 }
 
+.card-featured li:last-child {
+    border-bottom: none;
+}
+
 .card-featured li::before {
-    content: "✓";
+    content: "✓ ";
     color: var(--primary-color);
     font-weight: bold;
 }
 
-/* buttons */
+/* =========================================
+   TOMBOL (BUTTONS)
+========================================= */
 .btn-primary {
     display: inline-block;
     background-color: var(--primary-color);
     color: var(--white);
-    padding: 10px;
+    padding: 11px 18px;
     text-decoration: none;
+    border: none;
     border-radius: 6px;
     font-weight: bold;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     text-align: center;
+    cursor: pointer;
     margin-top: auto;
-    transition: var(--transiton-fast);
+    transition: var(--transition-fast);
 }
 
 .btn-primary:hover {
     background-color: var(--primary-dark);
+    transform: translateY(-2px);
 }
 
-/* footer */
-footer {
-    background-color: var(--secondary-color);
-    color: var(--white);
-    text-align: center;
-    padding: 20px 0;
-    margin-top: 40px;
-    font-size: 0.85rem;
+.btn-secondary {
+    display: inline-block;
+    background-color: #e9ecef;
+    color: var(--secondary-color);
+    padding: 11px 20px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.92rem;
+    transition: var(--transition-fast);
 }
 
-/* wadah dua kolom */
+.btn-secondary:hover {
+    background-color: #d6dde2;
+}
+
+/* =========================================
+   LAYOUT DUA KOLOM (BIODATA & KONTAK)
+========================================= */
 .contact-wrapper {
     display: flex;
     flex-wrap: wrap;
@@ -258,23 +305,85 @@ footer {
     align-items: flex-start;
 }
 
-/* kolom kiri: kartu formulir pemesanan */
+.contact-info-card {
+    flex: 1 1 300px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+}
+
 .contact-form-card {
     flex: 2 1 500px;
     background-color: var(--white);
     padding: 30px;
-    border-radius: 10px;
+    border-radius: 12px;
     box-shadow: var(--shadow-soft);
     border: 1px solid var(--border-color);
 }
 
-/* penataan fieldset & legend */
+.contact-form-card h3 {
+    font-size: 1.35rem;
+    color: var(--primary-color);
+    margin-bottom: 18px;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 8px;
+}
+
+/* Komponen Khusus Halaman Biodata */
+.profile-avatar {
+    width: 155px;
+    height: 155px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--white);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    margin-bottom: 15px;
+}
+
+.biodata-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+.biodata-table td {
+    padding: 9px 4px;
+    vertical-align: top;
+    border-bottom: 1px solid #eef2f1;
+}
+
+.biodata-table tr:last-child td {
+    border-bottom: none;
+}
+
+.biodata-table td:first-child {
+    font-weight: 600;
+    width: 36%;
+    color: var(--secondary-color);
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.skills-list .badge {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   FORMULIR & FIELDSET
+========================================= */
 .form-fieldset {
     border: 1px solid var(--border-color);
-    border-radius: 0px;
+    border-radius: 8px;
     padding: 20px;
-    margin-bottom: 25px;
-    background-color: #fafafa;
+    margin-bottom: 22px;
+    background-color: #fafcfc;
 }
 
 .form-fieldset legend {
@@ -284,7 +393,40 @@ footer {
     font-size: 1.05rem;
 }
 
-/* efek highlight saat input diklik/fokus */
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    margin-bottom: 6px;
+}
+
+.required {
+    color: #e53935;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background-color: var(--white);
+    color: var(--secondary-color);
+    transition: var(--transition-fast);
+}
+
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
@@ -293,7 +435,6 @@ footer {
     box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.15);
 }
 
-/* penataan radio button & checkbox */
 .radio-group,
 .checkbox-group {
     margin-top: 8px;
@@ -315,15 +456,29 @@ footer {
     color: var(--secondary-color);
 }
 
+.inline-label input,
+.checkbox-group input {
+    margin-right: 6px;
+    cursor: pointer;
+}
+
+.form-action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Info Kontak & Maps */
 .info-intro {
-    font-size: 0.9rem;
-    margin-bottom: 20px;
+    font-size: 0.92rem;
+    margin-bottom: 18px;
     opacity: 0.95;
     line-height: 1.5;
 }
 
 .info-item {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 .info-item strong {
@@ -336,95 +491,297 @@ footer {
     font-size: 0.9rem;
     margin: 0;
     opacity: 0.92;
-    line-height: 1.5;
 }
 
-/* Wadah google maps */
 .map-container {
     border-radius: 8px;
     overflow: hidden;
     margin-top: 10px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     line-height: 0;
 }
 
-/* grup form & label */
-.form-group {
-    margin-bottom: 10px;
+/* =========================================
+   FOOTER
+========================================= */
+footer {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    text-align: center;
+    padding: 22px 0;
+    margin-top: 40px;
+    font-size: 0.88rem;
 }
 
-.form-group label {
-    display: block;
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--secondary-color);
-    margin-bottom: 6px;
+footer hr {
+    display: none;
 }
 
-.required {
-    color: #e53935;
-    font-weight: bold;
+/* =========================================
+   RESPONSIF (LAYAR HP / TABLET)
+========================================= */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    .pricing-card.featured,
+    .pricing-card .featured {
+        transform: none;
+    }
+
+    .contact-form-card,
+    .contact-info-card {
+        padding: 22px;
+    }
+
+    .biodata-table td:first-child {
+        width: 42%;
+    }
+}
+/* =========================================
+   EFEK HOVER TAMBAHAN (LEBIH INTERAKTIF)
+========================================= */
+
+/* 1. Navigasi: garis bawah halus saat di-hover */
+nav a {
+    position: relative;
 }
 
-/* penataan input text, select, data dan textare */
-.form-group input[type="text"],
-.form-group input[type="email"],
-.form-group input[type="tel"],
-.form-group input[type="date"],
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 10px 14px;
-    font-family: inherit;
-    font-size: 0.95rem;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 2px;
+    height: 2px;
     background-color: var(--white);
-    color: var(--secondary-color);
-    transition: var(--transiton-fast);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: var(--transition-fast);
 }
 
-.inline-label input,
-.checkbox-group input {
-    margin-right: 6px;
-    cursor: pointer;
+nav a:hover::after,
+nav a.active::after {
+    transform: scaleX(1);
 }
 
-/* tombol aksi (kirim & riset) */
-.form-action {
-    display: flex;
-    gap: 15px;
-    margin-top: 20px;
+/* 2. Kartu: efek lift + border highlight teal */
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary-color);
+    box-shadow: 0 12px 26px rgba(0, 128, 128, 0.14);
 }
 
-.btn-secondary {
-    background-color: #d513c5;
-    color: #333333;
-    padding: 10px 20px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    font-size: 0.9rem;
-    transition: var(--transiton-fast);
+/* Zoom halus pada gambar di dalam card */
+.card img {
+    transition: transform 0.35s ease;
 }
 
-.btn-secondary:hover {
-    background-color: #d0d0d0;
+.card:hover img {
+    transform: scale(1.04);
 }
 
-/* kolom kanan kartu informasi studio & peta */
-.contact-info-card {
-    flex: 1 1 320px;
+/* 3. Foto profil biodata: sedikit membesar + ring cahaya saat di-hover */
+.profile-avatar {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.profile-avatar:hover {
+    transform: scale(1.05);
+    border-color: #e0f2f1;
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.25), 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* 4. Badge & keahlian: berubah warna menjadi teal solid saat di-hover */
+.badge {
+    transition: var(--transition-fast);
+}
+
+.badge:hover {
     background-color: var(--primary-color);
     color: var(--white);
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: var(--shadow-soft);
+    transform: translateY(-2px);
 }
 
-.contact-form-card h3 {
-    font-size: 1.35rem;
-    margin-bottom: 12px;
-    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
-    padding-bottom: 8px;
+/* 5. Baris tabel biodata: highlight lembut saat kursor lewat */
+.biodata-table tr {
+    transition: background-color 0.2s ease;
+}
+
+.biodata-table tbody tr:hover {
+    background-color: rgba(0, 128, 128, 0.06);
+}
+
+/* 6. Kartu info & kartu formulir/biodata: kedalaman bayangan lebih terasa */
+.contact-info-card,
+.contact-form-card {
+    transition: var(--transition-fast);
+}
+
+.contact-info-card:hover {
+    box-shadow: 0 12px 24px rgba(0, 90, 90, 0.22);
+}
+
+.contact-form-card:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.09);
+}
+
+/* 7. Tombol utama & sekunder: pantulan halus + bayangan */
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 128, 128, 0.28);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+    transform: translateY(0);
+}
+/* =========================================
+   FITUR BARU: DARK MODE, FILTER & BACK TO TOP
+========================================= */
+
+/* Tombol Dark Mode di Header */
+.theme-toggle {
+    margin-top: 14px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--white);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.theme-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Filter Kategori Paket */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1px solid var(--primary-color);
+    background-color: transparent;
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* Kartu Simulasi Estimasi */
+.estimator-card {
+    background-color: var(--white);
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-soft);
+    max-width: 600px;
+    margin: 30px auto;
+    transition: var(--transition-fast);
+}
+
+.estimator-result {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+}
+
+.estimator-result strong {
+    color: var(--primary-color);
+}
+
+/* Tombol Kembali ke Atas */
+.back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--primary-color);
+    color: var(--white);
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: var(--transition-fast);
+    z-index: 999;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-3px);
+}
+
+/* Tema Dark Mode (aktif saat body punya class .dark-mode) */
+body.dark-mode {
+    --bg-light: #12181b;
+    --white: #1c262b;
+    --secondary-color: #e6f0ef;
+    --text-color: #d8e3e2;
+    --text-muted: #9eb0ae;
+    --border-color: #2f3e44;
+    --shadow-soft: 0 4px 14px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode header {
+    background-color: #004d4d;
+}
+
+body.dark-mode .badge {
+    background-color: #0f3b3b;
+    color: #9be7e2;
+}
+
+body.dark-mode .badge-featured {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+body.dark-mode .form-fieldset {
+    background-color: #161f24;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea {
+    background-color: #12181b;
+    color: #e6f0ef;
+    border-color: #2f3e44;
+}
+
+body.dark-mode footer {
+    background-color: #0d1316;
 }
