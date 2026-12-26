@@ -4,136 +4,200 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biodata Kami - Shofi hasbi mubarak</title>
+    <title>Biodata Kami - Poliban Digicraft Studio</title>
     <link rel="stylesheet" href="style.css/style.css">
 </head>
 
 <body>
-    <!-- bagian kepala halaman (header & navigasi) disamakan dengan index.html -->
+    <!-- header & navigasi disamakan dengan index.html -->
     <header>
         <div class="container">
             <h1>poliban digicraft studio</h1>
-            <p>solsusi transformasi bisnis digital anda di banjarmasin</p>
+            <p>solusi transformasi bisnis digital anda di banjarmasin</p>
             <nav>
                 <a href="biodata.html" class="active">Biodata kami</a> |
                 <a href="index.html">katalog jasa & paket harga</a> |
                 <a href="kontak.html">kontak & pemesanan</a>
             </nav>
+
+            <!-- Tombol Mode Gelap / Terang -->
+            <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ganti tema warna">
+                🌙 Mode Gelap
+            </button>
         </div>
     </header>
-    <hr>
 
     <main class="container">
-        <!-- Seksi Judul Utama -->
+        <!-- Seksi Profil Utama -->
         <section class="section">
             <h2 class="section-title">Biodata & Profil Pendiri</h2>
-            <p class="section-subtitle" style="color: #555;">Kenali lebih dekat tim kreatif di balik Poliban Digicraft Studio</p>
+            <p class="section-subtitle">Kenali lebih dekat tim kreatif di balik Poliban Digicraft Studio</p>
 
-            <!-- Wadah dua kolom menggunakan class contact-wrapper dari style.css -->
             <div class="contact-wrapper">
-                <!-- Kolom Kiri: Kartu Foto & Info Singkat (menggunakan tema --primary-color) -->
+                <!-- Kolom Kiri: Kartu Profil -->
                 <aside class="contact-info-card" style="text-align: center;">
-                    <img src="foto-profil.jpg" alt="Foto Profil Shofi Hasbi Mubarak"
-                        style="width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 4px solid var(--bg-light); margin-bottom: 15px;">
-                    <h3 style="font-size: 1.4rem; margin-bottom: 5px;">Shofi Hasbi Mubarak</h3>
-                    <span class="badge" style="margin-bottom: 15px;">Founder & Web Developer</span>
-                    <p class="info-intro">
+                    <img src="WhatsApp Image 2026-12-26 at 20.05.38.jpeg" alt="Foto Profil Shofi Hasbi Mubarak" class="profile-avatar">
+                    <h3 style="font-size: 1.4rem; margin-bottom: 6px;">Shofi Hasbi Mubarak</h3>
+                    <span class="badge">Founder & Web Developer</span>
+                    <p class="info-intro" style="margin-top: 12px;">
                         Berfokus pada pengembangan website responsif dan solusi transformasi digital bagi UMKM lokal di Banjarmasin.
                     </p>
-                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.25); margin: 15px 0;">
+
+                    <div class="profile-stats">
+                        <div class="stat-box">
+                            <strong>10+</strong>
+                            <span>Proyek</span>
+                        </div>
+                        <div class="stat-box">
+                            <strong>1+ Thn</strong>
+                            <span>Pengalaman</span>
+                        </div>
+                    </div>
+
+                    <hr style="border-top: 1px solid rgba(255,255,255,0.25); margin: 18px 0;">
+
                     <div class="info-item" style="text-align: left;">
                         <strong>Email</strong>
-                        <p>contoh@polibandigicraft.com</p>
+                        <p id="email-text">contoh@polibandigicraft.com</p>
+                        <button type="button" class="copy-btn" onclick="salinEmail()">Salin Email</button>
+                        <span id="copy-status" class="copy-status"></span>
                     </div>
                     <div class="info-item" style="text-align: left;">
                         <strong>Lokasi</strong>
                         <p>Banjarmasin, Kalimantan Selatan</p>
                     </div>
-                    <a href="kontak.html" class="btn-primary" style="display: block; background-color: var(--primary-dark); margin-top: 15px;">Hubungi Saya</a>
+
+                    <a href="kontak.html" class="btn-primary"
+                        style="display: block; background-color: var(--primary-dark); margin-top: 16px;">
+                        Hubungi Saya
+                    </a>
                 </aside>
 
-                <!-- Kolom Kanan: Kartu Detail Biodata -->
+                <!-- Kolom Kanan: Detail Biodata -->
                 <article class="contact-form-card">
-                    <h3 style="color: var(--primary-color); border-bottom: 2px solid var(--primary-color); padding-bottom: 8px; margin-bottom: 20px;">
-                        Informasi Pribadi
-                    </h3>
+                    <h3>Informasi Pribadi</h3>
 
-                    <div class="form-fieldset" style="border: 1px solid #e0e0e0; border-radius: 8px;">
+                    <!-- Data Diri -->
+                    <fieldset class="form-fieldset">
                         <legend>Data Diri</legend>
-                        <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
-                            <tr>
-                                <td style="padding: 8px 0; font-weight: bold; width: 35%; color: var(--secondary-color);">Nama Lengkap</td>
-                                <td style="padding: 8px 0;">: Shofi Hasbi Mubarak</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 8px 0; font-weight: bold; color: var(--secondary-color);">Tempat, Tanggal Lahir</td>
-                                <td style="padding: 8px 0;">: Banjarmasin, 01 Januari 2005</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 8px 0; font-weight: bold; color: var(--secondary-color);">Jenis Kelamin</td>
-                                <td style="padding: 8px 0;">: Laki-laki</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 8px 0; font-weight: bold; color: var(--secondary-color);">Alamat</td>
-                                <td style="padding: 8px 0;">: Jl. Brigjen H. Hasan Basry, Banjarmasin</td>
-                            </tr>
-                            <tr>
-                                <td style="padding: 8px 0; font-weight: bold; color: var(--secondary-color);">Hobi / Minat</td>
-                                <td style="padding: 8px 0;">: Web Design, Pemrograman, Fotografi</td>
-                            </tr>
+                        <table class="biodata-table">
+                            <tbody>
+                                <tr>
+                                    <td>Nama Lengkap</td>
+                                    <td>: Shofi Hasbi Mubarak</td>
+                                </tr>
+                                <tr>
+                                    <td>Tempat, Tanggal Lahir</td>
+                                    <td>: Banjarmasin, 01 Januari 2005</td>
+                                </tr>
+                                <tr>
+                                    <td>Jenis Kelamin</td>
+                                    <td>: Laki-laki</td>
+                                </tr>
+                                <tr>
+                                    <td>Alamat</td>
+                                    <td>: Jl. Brigjen H. Hasan Basry, Banjarmasin</td>
+                                </tr>
+                                <tr>
+                                    <td>Hobi / Minat</td>
+                                    <td>: Web Design, Pemrograman, Fotografi</td>
+                                </tr>
+                            </tbody>
                         </table>
-                    </div>
+                    </fieldset>
 
-                    <div class="form-fieldset" style="border: 1px solid #e0e0e0; border-radius: 8px;">
+                    <!-- Timeline Pendidikan -->
+                    <fieldset class="form-fieldset">
                         <legend>Riwayat Pendidikan</legend>
-                        <ul class="card-featured" style="margin-bottom: 0;">
-                            <li style="border-bottom: 1px dashed #d0d0d0;"> <strong>Politeknik Negeri Banjarmasin</strong> (Sekarang)</li>
-                            <li style="border-bottom: 1px dashed #d0d0d0;"> <strong>SMA / SMK</strong> (2020 - 2023)</li>
-                            <li style="border-bottom: none;"> <strong>SMP</strong> (2017 - 2020)</li>
+                        <ul class="timeline">
+                            <li class="timeline-item">
+                                <span class="timeline-year">Sekarang</span>
+                                <strong>Politeknik Negeri Banjarmasin</strong>
+                                <p>Mahasiswa — fokus pengembangan web & teknologi digital.</p>
+                            </li>
+                            <li class="timeline-item">
+                                <span class="timeline-year">2020 - 2023</span>
+                                <strong>SMA / SMK</strong>
+                                <p>Menyelesaikan pendidikan menengah atas dengan minat di bidang komputer.</p>
+                            </li>
+                            <li class="timeline-item">
+                                <span class="timeline-year">2017 - 2020</span>
+                                <strong>SMP</strong>
+                                <p>Dasar-dasar organisasi dan teknologi informasi.</p>
+                            </li>
                         </ul>
-                    </div>
+                    </fieldset>
 
-                    <div class="form-fieldset" style="border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 0;">
+                    <!-- Skill Bar -->
+                    <fieldset class="form-fieldset" style="margin-bottom: 0;">
                         <legend>Keahlian Utama</legend>
-                        <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;">
-                            <span class="badge">HTML & CSS</span>
-                            <span class="badge">JavaScript</span>
-                            <span class="badge">UI/UX Design</span>
-                            <span class="badge">SEO Dasar</span>
-                            <span class="badge">Manajemen Konten</span>
+                        <div class="skill-bar-group">
+                            <div class="skill-item">
+                                <div class="skill-label">
+                                    <span>HTML & CSS</span>
+                                    <span>10%</span>
+                                </div>
+                                <div class="skill-track">
+                                    <div class="skill-fill" style="width: 10%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="skill-item">
+                                <div class="skill-label">
+                                    <span>JavaScript</span>
+                                    <span>5%</span>
+                                </div>
+                                <div class="skill-track">
+                                    <div class="skill-fill" style="width: 5%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="skill-item">
+                                <div class="skill-label">
+                                    <span>Gitaris</span>
+                                    <span>10%</span>
+                                </div>
+                                <div class="skill-track">
+                                    <div class="skill-fill" style="width: 10%;"></div>
+                                </div>
+                            </div>
+
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    </fieldset>
                 </article>
             </div>
         </section>
 
-        <!-- Seksi Nilai & Visi Studio (menggunakan card-grid dari style.css) -->
         <hr>
+
+        <!-- Seksi Nilai & Visi Studio -->
         <section class="section">
             <h2 class="section-title">Visi & Nilai Kerja Kami</h2>
-            <p class="section-subtitle" style="color: #555;">Prinsip yang kami pegang dalam setiap proyek digital</p>
+            <p class="section-subtitle">Prinsip yang kami pegang dalam setiap proyek digital</p>
 
             <div class="card-grid">
-                <article class="card" style="border: 1px solid #e0e0e0;">
+                <article class="card">
                     <div class="card-body">
                         <span class="badge">01</span>
-                        <h3 class="card-tittle" style="font-size: 1.1rem;">Desain Responsif</h3>
+                        <h3 class="card-title">Desain Responsif</h3>
                         <p class="card-text">Memastikan setiap website tampil rapi dan nyaman diakses baik dari komputer maupun smartphone.</p>
                     </div>
                 </article>
 
-                <article class="card" style="border: 1px solid #e0e0e0;">
+                <article class="card">
                     <div class="card-body">
                         <span class="badge">02</span>
-                        <h3 class="card-tittle" style="font-size: 1.1rem;">Fokus UMKM Lokal</h3>
+                        <h3 class="card-title">Fokus UMKM Lokal</h3>
                         <p class="card-text">Memberikan solusi digital yang tepat guna dan terjangkau bagi pelaku usaha di Banjarmasin.</p>
                     </div>
                 </article>
 
-                <article class="card" style="border: 1px solid #e0e0e0;">
+                <article class="card">
                     <div class="card-body">
                         <span class="badge">03</span>
-                        <h3 class="card-tittle" style="font-size: 1.1rem;">Tepat Waktu</h3>
+                        <h3 class="card-title">Tepat Waktu</h3>
                         <p class="card-text">Alur kerja yang terstruktur untuk menjamin proyek selesai sesuai jadwal yang disepakati.</p>
                     </div>
                 </article>
@@ -141,10 +205,50 @@
         </section>
     </main>
 
+    <!-- Tombol Kembali ke Atas -->
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Kembali ke atas">↑</button>
+
     <footer>
-        <hr>
-        <p>&copy; 2026 pagpag kito mukbang enak murah 5 rebu aja</p>
+        <p>&copy; 2026 Poliban Digicraft Studio</p>
     </footer>
+
+    <script>
+        // 1. Mode Gelap / Terang (tersinkron dengan index.html)
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        if (localStorage.getItem('tema') === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.textContent = '☀️ Mode Terang';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            themeToggle.textContent = isDark ? '☀️ Mode Terang' : '🌙 Mode Gelap';
+            localStorage.setItem('tema', isDark ? 'dark' : 'light');
+        });
+
+        // 2. Salin Email ke Clipboard
+        function salinEmail() {
+            const email = document.getElementById('email-text').textContent;
+            const status = document.getElementById('copy-status');
+            navigator.clipboard.writeText(email).then(() => {
+                status.textContent = '✓ Tersalin!';
+                setTimeout(() => { status.textContent = ''; }, 2000);
+            });
+        }
+
+        // 3. Tombol Kembali ke Atas
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            backToTopBtn.classList.toggle('show', window.scrollY > 250);
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
 </body>
 
 </html>
